@@ -17,6 +17,12 @@
 - [x] Verified: containers running, PostGIS 3.4 confirmed active via psql
 - [x] services/api scaffolded via `nest new` (CommonJS + Jest)
 - [x] Verified: default NestJS app runs, http://localhost:3000 returns "Hello World!"
+- [x] NestJS connected to Postgres via TypeORM, config in .env
+- [x] stores module: POST /stores and GET /stores/nearby tested (PostGIS radius search)
+- [x] Input validation with class-validator (global ValidationPipe)
+- [x] products module: Product entity with ManyToOne relation to Store (foreign key + ON DELETE CASCADE)
+- [x] Nested routes POST/GET /stores/:storeId/products, tested incl. 404 and 400 cases
+- [x] Cascade delete verified in psql; foreign key rejects orphan inserts
 
 ## Next up
 - [ ] Scaffold services/api (NestJS backend)
@@ -24,6 +30,9 @@
 - [ ] Open and understand app.module.ts, app.controller.ts, app.service.ts (default files)
 - [ ] Connect NestJS to Postgres (TypeORM)
 - [ ] First real module: stores (PostGIS geo-search)
+- [ ] Auth step 1: users table + POST /auth/register (bcrypt hashing)
+- [ ] Auth step 2: login + JWT + guard
+- [ ] Auth step 3: store ownership (only the owner can add products)
 
 ## Notes
 - Original untouched "project" Flutter folder was deleted — no loss, was never modified
@@ -35,3 +44,11 @@
 - [x] Input validation with class-validator (global ValidationPipe)
 - [ ] products module (entity linked to stores via a TypeORM relation)
 - [ ] auth with JWT
+
+## Open items (parked, with trigger)
+- [ ] Filter nearby search to "isLicenseVerified" = true — when admin verification exists
+- [ ] Replace synchronize: true with migrations — before first deployment
+- [ ] Run npm audit --omit=dev and review — before first deployment
+- [ ] Refactor ProductsModule to use a StoresService, not the Store repository — after auth
+- [ ] Optional: ValidationPipe stopAtFirstError (check it works with installed versions)
+- [ ] Phone + OTP login (needs an SMS gateway) — after email/password auth works
